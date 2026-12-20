@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
+<title>Give Me Time · Why Don't Now</title>
+<meta name="description" content="Give Me Time, de Why Don't Now. El video, la canción y todo listo para compartir.">
+<meta property="og:title" content="Give Me Time · Why Don't Now">
+<meta property="og:description" content="Una noche, de la lámpara al amanecer en la azotea.">
+<meta property="og:type" content="music.song">
+<meta property="og:site_name" content="Why Don't Now">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://brayan-oviedo.github.io/give-me-time/assets/designed/yt-thumb.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Give Me Time · Why Don't Now">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Give Me Time · Why Don't Now">
+<meta name="twitter:description" content="Una noche, de la lámpara al amanecer en la azotea.">
+<meta name="twitter:image" content="https://brayan-oviedo.github.io/give-me-time/assets/designed/yt-thumb.png">
+<script>
+document.documentElement.classList.remove("no-js");
+document.documentElement.classList.add("js");
+setTimeout(function () { document.documentElement.classList.add("intro-done"); }, 9000);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/img/mv-poster.webp">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:url" content="https://brayan-oviedo.github.io/give-me-time/">
+<link rel="icon" href="data:,">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js" integrity="sha384-9v3HcdYrO3D+OPDTjZ40RXocgE4GtXVCd3/mCS62JsM93JXgI1afJVuwjFvsu6ni" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script>window.HLS_SRC="assets/video/hls/mv.m3u8";window.MV_DL_SRC="https://github.com/Brayan-Oviedo/give-me-time/releases/download/v1.0/give-me-time-mv-1080p-master.mp4";</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7.5h12V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v10H9zM5 15V5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-crane" viewBox="0 0 64 64"><path d="M6 40 26 30l6-18 4 20 22-14-14 24-14 4-6 8-2-10z" fill="currentColor"/><path d="M26 30l6 14 4-12M32 12l-4-6" fill="none" stroke="var(--bg)" stroke-width="1.2"/></symbol>
+</svg>
+
+<div class="intro" id="intro" role="dialog" aria-label="Intro">
+  <button class="intro__skip" id="introSkip" type="button">Saltar</button>
+  <video class="intro__clip" id="introClip" src="assets/video/intro-lamp.mp4" poster="assets/img/intro-lamp.webp" muted playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
+  <div class="intro__veil" aria-hidden="true"></div>
+  <button class="intro__lamp" id="introLamp" type="button" aria-label="Encender la lámpara"></button>
+  <p class="intro__hint" id="introHint">Toca para encender</p>
+  <div class="intro__line"><div class="intro__fill" id="introFill"></div></div>
+  <p class="intro__title" id="introTitle" aria-hidden="true">Give Me Time</p>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top">WDN<span>·</span>GMT</a>
+  <span class="nav__time" id="navTime" aria-hidden="true">00:00</span>
+  <div class="nav__right">
+  <button class="nav__sound" id="soundToggle" type="button" aria-pressed="true" aria-label="Sonido ambiente"><span></span><span></span><span></span><span></span></button>
+  <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navOverlay" aria-label="Abrir índice">
+    <span class="nav__circle"></span>
+  </button>
+  </div>
+</header>
+<audio id="ambient" src="assets/audio/ambient-loop.mp3" loop preload="auto"></audio>
+
+<nav class="nav-overlay" id="navOverlay" aria-label="Índice" aria-hidden="true">
+  <ol class="nav-overlay__list">
+    <li><a class="nav-link" href="#top"><span>0:00</span>El video</a></li>
+    <li><a class="nav-link" href="#cancion"><span>0:16</span>La canción</a></li>
+    <li><a class="nav-link" href="#posts"><span>1:16</span>Para postear</a></li>
+    <li><a class="nav-link" href="#canvas"><span>1:31</span>Spotify Canvas</a></li>
+    <li><a class="nav-link" href="#youtube"><span>1:53</span>YouTube</a></li>
+    <li><a class="nav-link" href="#noche"><span>2:01</span>La noche</a></li>
+    <li><a class="nav-link" href="#para-ustedes"><span>2:19</span>Para ustedes</a></li>
+  </ol>
+</nav>
+
+<aside class="progress" aria-hidden="true">
+  <span class="progress__num">00:00</span>
+  <div class="progress__track"><div class="progress__fill" id="progFill"></div><div class="progress__dot" id="progDot"></div></div>
+  <span class="progress__num">02:19</span>
+</aside>
+
+<main id="top">
+
+  <section class="hero" id="mv" aria-label="Video oficial">
+    <div class="hero__media">
+      <video class="hero__trailer" id="heroTrailer" poster="assets/img/hero-trailer.webp" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
+      <video class="hero__video" id="mvVideo" src="assets/video/give-me-time-mv-final.mp4" poster="assets/img/mv-poster.webp" preload="none" playsinline webkit-playsinline></video>
+    </div>
+    <div class="hero__shade"></div>
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow">Why Don't Now · Video oficial</p>
+      <h1 class="hero__title"><span class="line"><span>Give</span></span><span class="line"><span>Me Time</span></span></h1>
+      <button class="play-orb" id="mvPlay" type="button" aria-label="Reproducir el video">
+        <svg><use href="#i-play"/></svg>
+        <span class="play-orb__ring"></span>
+      </button>
+      <p class="hero__meta"><span>2:14</span><span>128 BPM</span><span>Mi mayor</span></p>
+    </div>
+    <button class="hero__full" id="mvFull" type="button" aria-label="Pantalla completa"><svg><use href="#i-expand"/></svg></button>
+    <p class="hero__scroll" aria-hidden="true">Desliza</p>
+  </section>
+
+  <section class="song section" id="cancion" aria-labelledby="songTitle">
+    <div class="song__head">
+      <p class="eyebrow">La canción</p>
+      <h2 class="h2" id="songTitle">Para tenerla<br>a mano</h2>
+    </div>
+    <div class="clock">
+      <svg class="clock__face" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="clock__track" cx="100" cy="100" r="92"/>
+        <circle class="clock__prog" id="songRing" cx="100" cy="100" r="92"/>
+        <g class="clock__ticks" id="clockTicks"></g>
+      </svg>
+      <button class="clock__btn" id="songPlay" type="button" aria-label="Reproducir la canción">
+        <svg class="ico-play"><use href="#i-play"/></svg>
+        <svg class="ico-pause"><use href="#i-pause"/></svg>
+      </button>
+      <p class="clock__time"><span id="songCur">0:00</span><span class="clock__sep">/</span><span id="songDur">2:19</span></p>
+    </div>
+    <label class="seek">
+      <span class="sr-only">Posición de la canción</span>
+      <input class="seek__input" id="songSeek" type="range" min="0" max="139" step="0.1" value="0">
+    </label>
+    <audio id="song" src="assets/audio/give-me-time-v30.mp3" preload="metadata"></audio>
+    <div class="song__row">
+      <div class="song__btns">
+        <a class="btn btn--primary magnetic" id="songDl" href="assets/audio/give-me-time-v30.mp3" download="Why Don't Now - Give Me Time.mp3"><svg><use href="#i-down"/></svg>Descargar MP3</a>
+      </div>
+      <span class="song__fmt">320 kbps · 48 kHz</span>
+    </div>
+    <dl class="stats">
+      <div><dt>BPM</dt><dd><span class="count" data-to="128">128</span></dd></div>
+      <div><dt>Tonalidad</dt><dd>Mi</dd></div>
+      <div><dt>Duración</dt><dd><span class="count" data-to="2">2</span>:<span class="count" data-to="19" data-pad="2">19</span></dd></div>
+      <div><dt>Planos</dt><dd><span class="count" data-to="48">48</span></dd></div>
+    </dl>
+  </section>
+
+
+  <section class="posts section" id="posts" aria-labelledby="postsTitle">
+    <div class="sec-head">
+      <p class="eyebrow">Para postear</p>
+      <h2 class="h2" id="postsTitle">Seis posts listos</h2>
+      <p class="lede">Toca uno para guardarlo o compartirlo tal cual.</p>
+    </div>
+    <ul class="posts__strip" id="postStrip">
+      <li><button class="post-card" type="button" data-sheet data-title="Post 01" data-main="assets/designed/post-01.png" data-preview="assets/preview/post-01.webp" data-fallback="assets/art/s20-4x5-crop.png" data-name="give-me-time-post-01" aria-label="Post 01, abrir para guardar"><span class="post-card__frame"><img class="post-card__img" src="assets/preview/post-01.webp" data-fallback="assets/art/s20-4x5-crop.png" alt="Primer plano de un reloj despertador dorado antiguo sobre fondo azul oscuro; encima, el título GIVE ME TIME en letras grandes y, abajo, WHY DON’T NOW y OUT NOW" width="760" height="950" loading="lazy" decoding="async"></span><span class="post-card__cap"><span>Post 01</span><span class="mono">4:5</span></span></button></li>
+      <li><button class="post-card" type="button" data-sheet data-title="Post 02" data-main="assets/designed/post-02.png" data-preview="assets/preview/post-02.webp" data-fallback="assets/art/s05-4x5-crop.png" data-name="give-me-time-post-02" aria-label="Post 02, abrir para guardar"><span class="post-card__frame"><img class="post-card__img" src="assets/preview/post-02.webp" data-fallback="assets/art/s05-4x5-crop.png" alt="Un chico con barba y gorra negra sentado en el suelo de su cuarto de noche, cabizbajo, junto a una lámpara, un reloj y una grulla de papel; texto: “Y todo pasa, guarda lo bonito”" width="760" height="950" loading="lazy" decoding="async"></span><span class="post-card__cap"><span>Post 02</span><span class="mono">4:5</span></span></button></li>
+      <li><button class="post-card" type="button" data-sheet data-title="Post 03" data-main="assets/designed/post-03.png" data-preview="assets/preview/post-03.webp" data-fallback="assets/art/s16-4x5-crop.png" data-name="give-me-time-post-03" aria-label="Post 03, abrir para guardar"><span class="post-card__frame"><img class="post-card__img" src="assets/preview/post-03.webp" data-fallback="assets/art/s16-4x5-crop.png" alt="Escalinata de entrada de un edificio de ladrillo de noche, con barandas de hierro; texto: “Recuerdos viajan, todo desvaneció”" width="760" height="950" loading="lazy" decoding="async"></span><span class="post-card__cap"><span>Post 03</span><span class="mono">4:5</span></span></button></li>
+      <li><button class="post-card" type="button" data-sheet data-title="Post 04" data-main="assets/designed/post-04.png" data-preview="assets/preview/post-04.webp" data-fallback="assets/art/s25-4x5-crop.png" data-name="give-me-time-post-04" aria-label="Post 04, abrir para guardar"><span class="post-card__frame"><img class="post-card__img" src="assets/preview/post-04.webp" data-fallback="assets/art/s25-4x5-crop.png" alt="Ardi corre bajo la lluvia por un callejón iluminado en tonos ámbar, salpicando agua; texto: ARDI, WHY DON’T NOW, PERSONAJE, 01 / 02" width="760" height="950" loading="lazy" decoding="async"></span><span class="post-card__cap"><span>Post 04</span><span class="mono">4:5</span></span></button></li>
+      <li><button class="post-card" type="button" data-sheet data-title="Post 05" data-main="assets/designed/post-05.png" data-preview="assets/preview/post-05.webp" data-fallback="assets/art/s43-4x5-crop.png" data-name="give-me-time-post-05" aria-label="Post 05, abrir para guardar"><span class="post-card__frame"><img class="post-card__img" src="assets/preview/post-05.webp" data-fallback="assets/art/s43-4x5-crop.png" alt="Retrato de Fabian con gorra negra, gafas de sol y perilla en un cuarto azul en penumbra; texto: FABIAN, WHY DON’T NOW, PERSONAJE, 02 / 02" width="760" height="950" loading="lazy" decoding="async"></span><span class="post-card__cap"><span>Post 05</span><span class="mono">4:5</span></span></button></li>
+      <li><button class="post-card" type="button" data-sheet data-title="Post 06" data-main="assets/designed/post-06.png" data-preview="assets/preview/post-06.webp" data-fallback="assets/art/s45-4x5-crop.png" data-name="give-me-time-post-06" aria-label="Post 06, abrir para guardar"><span class="post-card__frame"><img class="post-card__img" src="assets/preview/post-06.webp" data-fallback="assets/art/s45-4x5-crop.png" alt="Ventana con gotas de lluvia frente a luces de ciudad desenfocadas de noche; texto: OUT NOW, GIVE ME TIME, YouTube · Spotify · link en bio, Why Don’t Now, Video oficial" width="760" height="950" loading="lazy" decoding="async"></span><span class="post-card__cap"><span>Post 06</span><span class="mono">4:5</span></span></button></li>
+    </ul>
+  </section>
+
+  <section class="walls section" id="fondos" aria-labelledby="wallsTitle">
+    <div class="sec-head">
+      <p class="eyebrow">Fondos de pantalla</p>
+      <h2 class="h2" id="wallsTitle">La noche<br>en tu bolsillo</h2>
+    </div>
+    <ul class="walls__list">
+      <li class="wall"><figure class="wall__frame"><img class="wall__img" src="assets/preview/wall-01.webp" data-fallback="assets/art/s28-9x16-crop.png" alt="Dos chicos de espaldas en una azotea al amanecer, uno con el brazo sobre el hombro del otro, mirando la ciudad bajo un sol dorado mientras una grulla de papel vuela en el cielo" width="640" height="1385" loading="lazy" decoding="async"></figure><div class="wall__row"><span class="wall__cap">Fondo 01</span><a class="btn btn--ghost" href="assets/designed/wall-01.png" data-fallback="assets/art/s28-9x16-crop.png" download="give-me-time-fondo-01.png" aria-label="Guardar Fondo 01"><svg><use href="#i-down"/></svg>Guardar</a></div></li>
+      <li class="wall"><figure class="wall__frame"><img class="wall__img" src="assets/preview/wall-02.webp" data-fallback="assets/art/s38-9x16-crop.png" alt="Silueta luminosa de una chica de perfil que se deshace en polvo dorado junto a una lámpara de escritorio encendida, en un cuarto oscuro" width="640" height="1385" loading="lazy" decoding="async"></figure><div class="wall__row"><span class="wall__cap">Fondo 02</span><a class="btn btn--ghost" href="assets/designed/wall-02.png" data-fallback="assets/art/s38-9x16-crop.png" download="give-me-time-fondo-02.png" aria-label="Guardar Fondo 02"><svg><use href="#i-down"/></svg>Guardar</a></div></li>
+      <li class="wall"><figure class="wall__frame"><img class="wall__img" src="assets/preview/wall-03.webp" data-fallback="assets/art/s29-9x16-crop.png" alt="Vista cenital de dos chicos con gorra que cruzan un paso de cebra mojado de noche; el de adelante sostiene una grulla de papel" width="640" height="1385" loading="lazy" decoding="async"></figure><div class="wall__row"><span class="wall__cap">Fondo 03</span><a class="btn btn--ghost" href="assets/designed/wall-03.png" data-fallback="assets/art/s29-9x16-crop.png" download="give-me-time-fondo-03.png" aria-label="Guardar Fondo 03"><svg><use href="#i-down"/></svg>Guardar</a></div></li>
+      <li class="wall"><figure class="wall__frame"><img class="wall__img" src="assets/preview/wall-04.webp" data-fallback="assets/art/s37-9x16-crop.png" alt="Un chico con gorra, de espaldas, abre una puerta en un callejón mojado por la lluvia de noche, con letreros de neón reflejados en el suelo" width="640" height="1385" loading="lazy" decoding="async"></figure><div class="wall__row"><span class="wall__cap">Fondo 04</span><a class="btn btn--ghost" href="assets/designed/wall-04.png" data-fallback="assets/art/s37-9x16-crop.png" download="give-me-time-fondo-04.png" aria-label="Guardar Fondo 04"><svg><use href="#i-down"/></svg>Guardar</a></div></li>
+    </ul>
+  </section>
+
+  <section class="canvas section" id="canvas" aria-labelledby="canvasTitle">
+    <div class="canvas__copy">
+      <p class="eyebrow">Spotify Canvas</p>
+      <h2 class="h2" id="canvasTitle">El loop<br>de Spotify</h2>
+      <p class="lede">Es el video corto que Spotify repite detrás de la canción mientras suena en el celular. Se sube en Spotify for Artists: la canción, luego Canvas. Vertical 9:16, 5 segundos, sin texto.</p>
+      <a class="btn btn--primary magnetic" href="assets/video/canvas-loop.mp4" download="give-me-time-canvas.mp4"><svg><use href="#i-down"/></svg>Descargar canvas</a>
+    </div>
+    <div class="phone" aria-label="Vista previa del canvas en un teléfono">
+      <div class="phone__screen">
+        <video class="phone__video" id="canvasVideo" src="assets/video/canvas-loop.mp4" poster="assets/img/canvas-poster.webp" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="auto"></video>
+        <div class="phone__ui">
+          <p class="phone__top"><span>Reproduciendo</span><span>Give Me Time</span></p>
+          <div class="phone__bottom">
+            <p class="phone__song">Give Me Time</p>
+            <p class="phone__artist">Why Don't Now</p>
+            <div class="phone__bar"><div class="phone__bar-fill" id="phoneFill"></div></div>
+            <p class="phone__times"><span id="phoneCur">0:00</span><span>2:19</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="yt section" id="youtube" aria-labelledby="ytTitle">
+    <div class="sec-head">
+      <p class="eyebrow">YouTube</p>
+      <h2 class="h2" id="ytTitle">Todo listo<br>para subir</h2>
+      <p class="lede">Así se ve el canal y el video. Copia cada campo tal cual.</p>
+    </div>
+
+    <div class="yt__mocks">
+      <div class="yt-channel" aria-label="Vista del canal">
+        <img class="yt-channel__banner" src="assets/preview/yt-banner.webp" data-fallback="assets/img/sky.webp" alt="Banner del canal" loading="lazy">
+        <div class="yt-channel__id">
+          <span class="yt-avatar"><img class="yt-avatar__img" src="assets/preview/yt-avatar.webp" data-fallback="none" alt="Avatar del canal" loading="lazy"></span>
+          <div>
+            <p class="yt-channel__name">Why Don't Now</p>
+            <p class="yt-channel__handle">@whydontnow · 1 video</p>
+          </div>
+        </div>
+        <p class="yt-channel__sub" aria-hidden="true">Suscribirse</p>
+        <p class="yt-channel__tabs" aria-hidden="true"><span class="is-on">Inicio</span><span>Videos</span><span>Shorts</span></p>
+        <div class="yt-row">
+          <span class="yt-row__thumb"><img src="assets/preview/yt-thumb.webp" data-fallback="assets/img/mv-poster.webp" alt="" loading="lazy"><span class="yt-dur">2:14</span></span>
+          <span class="yt-row__meta"><span class="yt-row__title">Why Don't Now - Give Me Time [Video Oficial]</span><span class="yt-row__sub">Why Don't Now · Estreno</span></span>
+        </div>
+      </div>
+
+      <div class="yt-watch" aria-label="Vista del video">
+        <span class="yt-watch__thumb"><img src="assets/preview/yt-thumb.webp" data-fallback="assets/img/mv-poster.webp" alt="Miniatura del video" loading="lazy"><span class="yt-dur">2:14</span></span>
+        <p class="yt-watch__title" id="ytTitleText">Why Don't Now - Give Me Time [Video Oficial]</p>
+        <div class="yt-watch__channel">
+          <span class="yt-avatar yt-avatar--sm"><img class="yt-avatar__img" src="assets/preview/yt-avatar.webp" data-fallback="none" alt="" loading="lazy"></span>
+          <span>Why Don't Now</span>
+        </div>
+        <div class="yt-watch__desc">
+          <p>Una noche, desde que se enciende la lámpara hasta el amanecer en la azotea: dos amigos, la lluvia, la calle y el bar.</p>
+          <ol class="chapters" id="chapters">
+            <li><button type="button" data-t="0"><span>0:00</span>Intro</button></li>
+            <li><button type="button" data-t="16"><span>0:16</span>Verso 1 · Ardi</button></li>
+            <li><button type="button" data-t="46"><span>0:46</span>Coro · Fabian</button></li>
+            <li><button type="button" data-t="76"><span>1:16</span>Verso 2 · Fabian</button></li>
+            <li><button type="button" data-t="106"><span>1:46</span>Coro · Ardi</button></li>
+            <li><button type="button" data-t="121"><span>2:01</span>Outro</button></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-pack">
+      <div class="copy-field">
+        <div class="copy-field__head"><p class="mono">Título</p><button class="copy-btn" type="button" data-copy="copyTitle"><svg><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+        <p class="copy-field__body" id="copyTitle">Why Don't Now - Give Me Time [Video Oficial]</p>
+      </div>
+      <div class="copy-field">
+        <div class="copy-field__head"><p class="mono">Descripción</p><button class="copy-btn" type="button" data-copy="copyDesc"><svg><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+        <pre class="copy-field__body copy-field__pre" id="copyDesc">Video oficial de Give Me Time, de Why Don't Now.
+
+Una noche, desde que se enciende la lámpara hasta el amanecer en la azotea: dos amigos, la lluvia, la calle y el bar.
+
+Letra y voz: Why Don't Now (Ardi y Fabian)
+Producción, mezcla y video: Why Don't Now
+
+0:00 Intro
+0:16 Verso 1 · Ardi
+0:46 Coro · Fabian
+1:16 Verso 2 · Fabian
+1:46 Coro · Ardi
+2:01 Outro
+
+Todo pasa, pero temas como estos no.
+
+#WhyDontNow #GiveMeTime #Ardi #Fabian</pre>
+      </div>
+      <div class="copy-field">
+        <div class="copy-field__head"><p class="mono">Etiquetas</p><button class="copy-btn" type="button" data-copy="copyTags"><svg><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+        <p class="copy-field__body copy-field__tags" id="copyTags">Why Don't Now, Give Me Time, Why Don't Now Give Me Time, Give Me Time video oficial, Why Don't Now Ardi, Why Don't Now Fabian, rap en español, hip hop latino, rap melódico, música nueva 2026</p>
+      </div>
+      <div class="copy-pack__files">
+        <a class="file" href="assets/designed/yt-thumb.png" data-fallback="assets/img/mv-poster.webp" download="give-me-time-miniatura"><svg><use href="#i-down"/></svg><span>Miniatura<small>1280 × 720</small></span></a>
+        <a class="file" href="assets/designed/yt-banner.png" data-fallback="assets/img/sky.webp" download="give-me-time-banner"><svg><use href="#i-down"/></svg><span>Banner<small>2560 × 1440</small></span></a>
+        <a class="file" href="assets/designed/yt-avatar.png" data-fallback="assets/art/s20-4x5-crop.png" download="give-me-time-avatar"><svg><use href="#i-down"/></svg><span>Avatar<small>800 × 800</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="night" id="noche" aria-labelledby="nightTitle">
+    <div class="night__wrap">
+      <div class="night__aside">
+        <header class="night__head sec-head">
+          <p class="eyebrow">La noche · 11 momentos</p>
+          <h2 class="h2" id="nightTitle">De la lámpara<br>al amanecer</h2>
+          <p class="lede">La noche del video contada momento a momento: lo que pasa y lo que se canta en ese segundo. Toca uno y el video arranca ahí.</p>
+        </header>
+        <div class="night__now" aria-hidden="true">
+          <div class="night__rail" id="nightRail"><span class="night__fill"></span></div>
+          <p class="night__scale mono"><span>0:00</span><span>2:14</span></p>
+          <p class="night__readout"><span class="night__rt" id="nightNowT">0:08</span><span class="night__rl" id="nightNowL">Cuatro paredes, man, check</span></p>
+        </div>
+      </div>
+      <ol class="scenes" id="scenes">
+      <li class="scenes__item"><button class="scene" type="button" data-t="8" data-i="0" aria-label="Ver el video desde 0:08, La lámpara"><span class="scene__media"><img src="assets/night/n00.webp" srcset="assets/night/n00-sm.webp 800w, assets/night/n00.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="El escritorio con la lámpara encendida, la grulla de papel y el reloj" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>0:08</span></span><span class="scene__body"><span class="scene__time">0:08</span><span class="scene__title">La lámpara</span><q class="scene__lyric">Cuatro paredes, man, check</q><span class="scene__beat">Un cuarto, una lámpara y un reloj que no para.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="52" data-i="1" aria-label="Ver el video desde 0:52, La puerta"><span class="scene__media"><img src="assets/night/n01.webp" srcset="assets/night/n01-sm.webp 800w, assets/night/n01.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="Fabian en la puerta de luz" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>0:52</span></span><span class="scene__body"><span class="scene__time">0:52</span><span class="scene__title">La puerta</span><q class="scene__lyric">recuerdos viajan, todo desvaneció</q><span class="scene__beat">Alguien toca. La noche no se pasa solo.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="58" data-i="2" aria-label="Ver el video desde 0:58, El saludo"><span class="scene__media"><img src="assets/night/n02.webp" srcset="assets/night/n02-sm.webp 800w, assets/night/n02.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="Dos manos que se encuentran" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>0:58</span></span><span class="scene__body"><span class="scene__time">0:58</span><span class="scene__title">El saludo</span><q class="scene__lyric">recuerdos viajan, amando hasta el dolor</q><span class="scene__beat">Un apretón de manos y ya son dos.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="64" data-i="3" aria-label="Ver el video desde 1:04, Escaleras"><span class="scene__media"><img src="assets/night/n03.webp" srcset="assets/night/n03-sm.webp 800w, assets/night/n03.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="Los dos bajando las escaleras" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>1:04</span></span><span class="scene__body"><span class="scene__time">1:04</span><span class="scene__title">Escaleras</span><q class="scene__lyric">Y todo pasa, esto es efímero</q><span class="scene__beat">Bajan a la calle con la grulla de papel en la mano.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="71" data-i="4" aria-label="Ver el video desde 1:11, Mirar atrás"><span class="scene__media"><img src="assets/night/n04.webp" srcset="assets/night/n04-sm.webp 800w, assets/night/n04.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="Fabian mira hacia atrás bajo la lluvia" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>1:11</span></span><span class="scene__body"><span class="scene__time">1:11</span><span class="scene__title">Mirar atrás</span><q class="scene__lyric">y todo pasa, guarda lo bonito</q><span class="scene__beat">Fabian mira atrás una sola vez.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="75" data-i="5" aria-label="Ver el video desde 1:15, El cruce"><span class="scene__media"><img src="assets/night/n05.webp" srcset="assets/night/n05-sm.webp 800w, assets/night/n05.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="La cebra mojada desde arriba" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>1:15</span></span><span class="scene__body"><span class="scene__time">1:15</span><span class="scene__title">El cruce</span><q class="scene__lyric">recuerdos viajan, amando hasta el dolor</q><span class="scene__beat">La cebra mojada. La ciudad todavía duerme.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="82" data-i="6" aria-label="Ver el video desde 1:22, El charco"><span class="scene__media"><img src="assets/night/n06.webp" srcset="assets/night/n06-sm.webp 800w, assets/night/n06.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="Un paso que salpica la calle" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>1:22</span></span><span class="scene__body"><span class="scene__time">1:22</span><span class="scene__title">El charco</span><q class="scene__lyric">un frío sistema, lo que quiero</q><span class="scene__beat">Un paso de lleno en el charco, y no se frena.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="95" data-i="7" aria-label="Ver el video desde 1:35, El bar"><span class="scene__media"><img src="assets/night/n07.webp" srcset="assets/night/n07-sm.webp 800w, assets/night/n07.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="La mesa del bar" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>1:35</span></span><span class="scene__body"><span class="scene__time">1:35</span><span class="scene__title">El bar</span><q class="scene__lyric">me echo a pecar, mi alma al humor</q><span class="scene__beat">La mesa del bar, y el recuerdo de ella en un mesón.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="104" data-i="8" aria-label="Ver el video desde 1:44, El callejón"><span class="scene__media"><img src="assets/night/n08.webp" srcset="assets/night/n08-sm.webp 800w, assets/night/n08.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="Los dos en el callejón" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>1:44</span></span><span class="scene__body"><span class="scene__time">1:44</span><span class="scene__title">El callejón</span><q class="scene__lyric">igual no me frenan, yo voy a por</q><span class="scene__beat">Por el callejón, sin bajar el paso.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="113" data-i="9" aria-label="Ver el video desde 1:53, Primera luz"><span class="scene__media"><img src="assets/night/n09.webp" srcset="assets/night/n09-sm.webp 800w, assets/night/n09.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="Los dos sonriendo en la azotea" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>1:53</span></span><span class="scene__body"><span class="scene__time">1:53</span><span class="scene__title">Primera luz</span><q class="scene__lyric">y todo pasa, guarda lo bonito</q><span class="scene__beat">Llega la primera luz y se ríen en la azotea.</span></span></button></li>
+      <li class="scenes__item"><button class="scene" type="button" data-t="120" data-i="10" aria-label="Ver el video desde 2:00, La ciudad"><span class="scene__media"><img src="assets/night/n10.webp" srcset="assets/night/n10-sm.webp 800w, assets/night/n10.webp 1600w" sizes="(min-width: 1100px) 34vw, (min-width: 768px) 46vw, 88vw" alt="La ciudad al amanecer desde la azotea" width="1600" height="900" loading="lazy" decoding="async"><span class="scene__chip"><svg><use href="#i-play"/></svg>2:00</span></span><span class="scene__body"><span class="scene__time">2:00</span><span class="scene__title">La ciudad</span><q class="scene__lyric">recuerdos viajan, amando hasta el dolor</q><span class="scene__beat">Amanece. La noche se acaba; lo bonito se queda.</span></span></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="outro" id="para-ustedes" aria-labelledby="kitTitle">
+    <div class="kit section">
+      <header class="kit__head sec-head">
+        <p class="eyebrow">Para ustedes</p>
+        <h2 class="h2" id="kitTitle">El kit completo</h2>
+        <p class="lede">Todo lo de esta página, en calidad original. Un toque y se guarda.</p>
+        <nav class="kit__index" aria-label="Grupos del kit">
+          <a class="kit-chip" href="#kit-video">Video<span>1</span></a>
+          <a class="kit-chip" href="#kit-cancion">Canción<span>1</span></a>
+          <a class="kit-chip" href="#kit-canvas">Canvas<span>1</span></a>
+          <a class="kit-chip" href="#kit-posts">Posts<span>6</span></a>
+          <a class="kit-chip" href="#kit-fondos">Fondos<span>4</span></a>
+          <a class="kit-chip" href="#kit-youtube">YouTube<span>3</span></a>
+        </nav>
+      </header>
+
+      <div class="kit__grid">
+        <article class="kit-group kit-group--video" id="kit-video" aria-labelledby="kitVideoT">
+          <header class="kit-group__head"><span class="kit-group__num">01</span><h3 class="kit-group__title" id="kitVideoT">Video</h3><span class="kit-group__count">1 archivo</span></header>
+          <figure class="kit-media kit-media--16x9"><img src="assets/img/mv-poster.webp" data-fallback="assets/img/mv-poster.jpg" alt="Fotograma del video oficial de Give Me Time" width="1280" height="720" loading="lazy" decoding="async"></figure>
+          <div class="kit-group__foot">
+            <p class="kit-spec">MP4 · 1920 × 1080 · 24 fps · 2:14 · 76 MB</p>
+            <a class="btn btn--primary btn--fill magnetic" id="mvDl" href="https://github.com/Brayan-Oviedo/give-me-time/releases/download/v1.0/give-me-time-mv-1080p-master.mp4" download="Why Don't Now - Give Me Time (Video Oficial).mp4"><svg><use href="#i-down"/></svg><span class="btn__label">Descargar video</span></a>
+          </div>
+        </article>
+
+        <div class="kit__stack">
+          <article class="kit-group kit-group--song" id="kit-cancion" aria-labelledby="kitSongT">
+            <header class="kit-group__head"><span class="kit-group__num">02</span><h3 class="kit-group__title" id="kitSongT">Canción</h3><span class="kit-group__count">1 archivo</span></header>
+            <div class="kit-track">
+              <span class="kit-track__disc" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              <span class="kit-track__meta"><span class="kit-track__name">Give Me Time</span><span class="kit-track__by">Why Don't Now</span></span>
+              <span class="kit-track__dur">2:19</span>
+            </div>
+            <div class="kit-group__foot">
+              <p class="kit-spec">MP3 · 320 kbps · 48 kHz · 2:19 · 5,3 MB</p>
+              <a class="btn btn--ghost magnetic" href="assets/audio/give-me-time-v30.mp3" download="Why Don't Now - Give Me Time.mp3"><svg><use href="#i-down"/></svg>Descargar MP3</a>
+            </div>
+          </article>
+
+          <article class="kit-group kit-group--canvas" id="kit-canvas" aria-labelledby="kitCanvasT">
+            <header class="kit-group__head"><span class="kit-group__num">03</span><h3 class="kit-group__title" id="kitCanvasT">Canvas</h3><span class="kit-group__count">1 archivo</span></header>
+            <div class="kit-canvas">
+              <figure class="kit-media kit-media--9x16"><img src="assets/img/canvas-poster.webp" data-fallback="assets/img/canvas-poster.jpg" alt="Fotograma del loop de Spotify Canvas" width="540" height="960" loading="lazy" decoding="async"></figure>
+              <div class="kit-group__foot">
+                <p class="kit-spec">MP4 · 9:16 · 5 s · 1,7 MB</p>
+                <a class="btn btn--ghost magnetic" href="assets/video/canvas-loop.mp4" download="give-me-time-canvas.mp4"><svg><use href="#i-down"/></svg>Descargar canvas</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="note kit__note" aria-label="Aviso sobre el beat">
+          <span class="note__glyph" aria-hidden="true">i</span>
+          <p>Ojo con el beat: esta versión usa un riff con derechos de autor, así que YouTube o Spotify pueden reclamarla. Se puede ajustar (re-producir el beat con un riff propio) para que quede libre de reclamos antes de monetizar o distribuir.</p>
+        </aside>
+
+        <article class="kit-group kit-group--posts" id="kit-posts" aria-labelledby="kitPostsT">
+          <header class="kit-group__head"><span class="kit-group__num">04</span><h3 class="kit-group__title" id="kitPostsT">Posts</h3><span class="kit-group__count">6 archivos</span></header>
+          <ul class="kit-thumbs kit-thumbs--3">
+            <li><a class="kit-thumb" href="assets/designed/post-01.png" data-fallback="assets/art/s20-4x5-crop.png" download="give-me-time-post-01.png" aria-label="Descargar Post 01"><img src="assets/preview/post-01.webp" alt="" width="760" height="950" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+            <li><a class="kit-thumb" href="assets/designed/post-02.png" data-fallback="assets/art/s05-4x5-crop.png" download="give-me-time-post-02.png" aria-label="Descargar Post 02"><img src="assets/preview/post-02.webp" alt="" width="760" height="950" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+            <li><a class="kit-thumb" href="assets/designed/post-03.png" data-fallback="assets/art/s16-4x5-crop.png" download="give-me-time-post-03.png" aria-label="Descargar Post 03"><img src="assets/preview/post-03.webp" alt="" width="760" height="950" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+            <li><a class="kit-thumb" href="assets/designed/post-04.png" data-fallback="assets/art/s25-4x5-crop.png" download="give-me-time-post-04.png" aria-label="Descargar Post 04"><img src="assets/preview/post-04.webp" alt="" width="760" height="950" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+            <li><a class="kit-thumb" href="assets/designed/post-05.png" data-fallback="assets/art/s43-4x5-crop.png" download="give-me-time-post-05.png" aria-label="Descargar Post 05"><img src="assets/preview/post-05.webp" alt="" width="760" height="950" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+            <li><a class="kit-thumb" href="assets/designed/post-06.png" data-fallback="assets/art/s45-4x5-crop.png" download="give-me-time-post-06.png" aria-label="Descargar Post 06"><img src="assets/preview/post-06.webp" alt="" width="760" height="950" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+          </ul>
+          <p class="kit-spec">PNG · 4:5 · 1080 × 1350</p>
+        </article>
+
+        <article class="kit-group kit-group--walls" id="kit-fondos" aria-labelledby="kitWallsT">
+          <header class="kit-group__head"><span class="kit-group__num">05</span><h3 class="kit-group__title" id="kitWallsT">Fondos</h3><span class="kit-group__count">4 archivos</span></header>
+          <ul class="kit-thumbs kit-thumbs--4">
+            <li><a class="kit-thumb kit-thumb--tall" href="assets/designed/wall-01.png" data-fallback="assets/art/s28-9x16-crop.png" download="give-me-time-fondo-01.png" aria-label="Descargar Fondo 01"><img src="assets/preview/wall-01.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+            <li><a class="kit-thumb kit-thumb--tall" href="assets/designed/wall-02.png" data-fallback="assets/art/s38-9x16-crop.png" download="give-me-time-fondo-02.png" aria-label="Descargar Fondo 02"><img src="assets/preview/wall-02.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+            <li><a class="kit-thumb kit-thumb--tall" href="assets/designed/wall-03.png" data-fallback="assets/art/s29-9x16-crop.png" download="give-me-time-fondo-03.png" aria-label="Descargar Fondo 03"><img src="assets/preview/wall-03.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+            <li><a class="kit-thumb kit-thumb--tall" href="assets/designed/wall-04.png" data-fallback="assets/art/s37-9x16-crop.png" download="give-me-time-fondo-04.png" aria-label="Descargar Fondo 04"><img src="assets/preview/wall-04.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"><span class="kit-thumb__dl" aria-hidden="true"><svg><use href="#i-down"/></svg></span></a></li>
+          </ul>
+          <p class="kit-spec">PNG · 9:16 · 1170 × 2532</p>
+        </article>
+
+        <article class="kit-group kit-group--yt" id="kit-youtube" aria-labelledby="kitYtT">
+          <header class="kit-group__head"><span class="kit-group__num">06</span><h3 class="kit-group__title" id="kitYtT">YouTube</h3><span class="kit-group__count">3 archivos</span></header>
+          <ul class="kit-rows">
+            <li><a class="kit-row" href="assets/designed/yt-thumb.png" data-fallback="assets/img/mv-poster.webp" download="give-me-time-miniatura.png"><span class="kit-row__img"><img src="assets/preview/yt-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="kit-row__txt">Miniatura<small>PNG · 1280 × 720</small></span><svg class="kit-row__ico"><use href="#i-down"/></svg></a></li>
+            <li><a class="kit-row" href="assets/designed/yt-banner.png" data-fallback="assets/img/sky.webp" download="give-me-time-banner.png"><span class="kit-row__img"><img src="assets/preview/yt-banner.webp" alt="" loading="lazy" decoding="async"></span><span class="kit-row__txt">Banner<small>PNG · 2560 × 1440</small></span><svg class="kit-row__ico"><use href="#i-down"/></svg></a></li>
+            <li><a class="kit-row" href="assets/designed/yt-avatar.png" data-fallback="assets/art/s20-4x5-crop.png" download="give-me-time-avatar.png"><span class="kit-row__img kit-row__img--round"><img src="assets/preview/yt-avatar.webp" alt="" loading="lazy" decoding="async"></span><span class="kit-row__txt">Avatar<small>PNG · 800 × 800</small></span><svg class="kit-row__ico"><use href="#i-down"/></svg></a></li>
+          </ul>
+          <a class="kit-link" href="#youtube">Título, descripción y etiquetas<span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+
+    <div class="outro__end">
+    <div class="outro__sky"><img class="outro__sky-img" src="assets/img/sky.webp" alt="" loading="lazy"></div>
+    <div class="outro__inner section">
+      <ul class="credits" aria-label="Créditos">
+        <li><span class="mono">Letra y voz</span>Why Don't Now · Ardi y Fabian</li>
+        <li><span class="mono">Producción, mezcla y video</span>Why Don't Now</li>
+        <li><span class="mono">Una noche</span>48 planos</li>
+        <li class="credits__note"><span class="mono">Beat</span>Riff con derechos: ajustable antes de monetizar</li>
+      </ul>
+      <article class="letter" aria-labelledby="outroTitle">
+        <h2 class="letter__to" id="outroTitle">Ardi, Fabian:</h2>
+        <p>Todo esto es de ustedes. Les armé esta página para que la tengan a mano: el video, la canción y las fotos, todo listo para que salga al mundo como se merece.</p>
+        <p>Todo pasa, pero temas como estos no.</p>
+        <p class="letter__sign">Why Don't Now</p>
+      </article>
+      <svg class="outro__crane" aria-hidden="true"><use href="#i-crane"/></svg>
+      <p class="outro__foot mono">Give Me Time · 2026</p>
+    </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <button class="dock__btn" id="dockPlay" type="button" aria-label="Pausar la canción" tabindex="-1">
+    <svg class="ico-play"><use href="#i-play"/></svg>
+    <svg class="ico-pause"><use href="#i-pause"/></svg>
+  </button>
+  <p class="dock__line" id="dockLine">Give Me Time</p>
+  <span class="dock__time mono" id="dockTime">0:00</span>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet__scrim" data-close></div>
+  <div class="sheet__panel">
+    <div class="sheet__grip" aria-hidden="true"></div>
+    <div class="sheet__head">
+      <p class="sheet__title" id="sheetTitle">Post</p>
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="sheet__fmt mono" id="sheetFmt">Post 4:5 · 1080 × 1350 · PNG</p>
+    <div class="sheet__preview" id="sheetPreview"><img id="sheetImg" src="assets/img/mv-poster.webp" alt="" width="760" height="950" decoding="async"></div>
+    <div class="sheet__actions">
+      <a class="btn btn--primary sheet__save" id="sheetSave" href="assets/img/mv-poster.webp" download><svg><use href="#i-down"/></svg>Guardar</a>
+      <button class="icon-btn icon-btn--lg" id="sheetShare" type="button" aria-label="Compartir"><svg><use href="#i-share"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@6.2.0/dist/vanilla/simpleParallaxVanilla.umd.js" integrity="sha384-Pek3tK6GAQ4cHbbB6UKMFwCW+BWFS5Uxqv3cWUhqCM3GYtVHMIickHcckgXc+rHC" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

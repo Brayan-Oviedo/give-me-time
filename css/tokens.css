@@ -1,0 +1,37 @@
+:root {
+  --bg: #0b0d10;
+  --bg-2: #10141a;
+  --bg-3: #161c24;
+  --night: #0f1d2e;
+  --fg: #e6e3dc;
+  --fg-muted: #9a9890;
+  --fg-dim: #5d5c57;
+  --accent: #ece8e1;
+  --accent-2: #ffffff;
+  --accent-glow: rgba(236, 232, 225, 0.35);
+  --accent-subtle: rgba(236, 232, 225, 0.1);
+  --brick: #8a4632;
+  --border: rgba(230, 227, 220, 0.1);
+  --border-accent: rgba(236, 232, 225, 0.45);
+  --gradient-hero: linear-gradient(180deg, rgba(11, 13, 16, 0.55) 0%, rgba(11, 13, 16, 0) 18%, rgba(11, 13, 16, 0.55) 55%, #0b0d10 100%);
+  --gradient-night: radial-gradient(120% 80% at 50% 0%, #142338 0%, #0b0d10 70%);
+  --glow-sm: 0 0 12px rgba(236, 232, 225, 0.25);
+  --glow-md: 0 0 32px rgba(236, 232, 225, 0.28);
+  --glow-lg: 0 0 80px rgba(236, 232, 225, 0.22);
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 2px;
+  --radius-lg: 14px;
+  --pad-x: clamp(1.1rem, 5vw, 3.5rem);
+  --sec-y: 6vh;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --z-content: 1;
+  --z-progress: 100;
+  --z-nav-overlay: 999;
+  --z-nav: 1000;
+  --z-sheet: 1100;
+  --z-preloader: 9999;
+}
